@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Изменить время публикации{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="post">
+    <p>Статья: <strong>{{ post['title'] }}</strong></p>
+    <label for="publish_at">Дата и время публикации (UTC, необязательно)</label>
+    <input type="datetime-local" name="publish_at" id="publish_at"
+           value="{{ post['publish_at'] and post['publish_at'].replace(' ', 'T')[:16] or '' }}">
+    <input type="submit" value="Сохранить">
+  </form>
+  <p><a href="{{ url_for('schedule.my_scheduled') }}">Назад</a></p>
+{% endblock %}

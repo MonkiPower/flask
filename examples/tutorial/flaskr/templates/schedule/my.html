@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Мои запланированные публикации{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  {% for post in posts %}
+    <article class="post">
+      <header>
+        <div>
+          <h1>{{ post['title'] }}</h1>
+          <div class="about">Запланировано на {{ post['publish_at'] }} (UTC)</div>
+        </div>
+        <a class="action" href="{{ url_for('schedule.edit_schedule', post_id=post['id']) }}">Изменить время</a>
+      </header>
+    </article>
+  {% else %}
+    <p>Нет запланированных публикаций.</p>
+  {% endfor %}
+{% endblock %}

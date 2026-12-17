@@ -11,6 +11,9 @@
     <label for="body">Body</label>
     <textarea name="body" id="body">{{ request.form['body'] or post['body'] }}</textarea>
     <input type="submit" value="Save">
+    <label for="publish_at">Дата и время публикации (необязательно)</label>
+    <input type="datetime-local" name="publish_at" id="publish_at"
+           value="{{ post['publish_at'] and post['publish_at'].replace(' ', 'T')[:16] or '' }}">
   </form>
   <hr>
   <form action="{{ url_for('blog.delete', id=post['id']) }}" method="post">

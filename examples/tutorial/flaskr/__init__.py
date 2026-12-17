@@ -35,7 +35,9 @@ def create_app(test_config=None):
     # apply the blueprints to the app
     from . import auth
     from . import blog
+    from . import schedule
 
+    app.register_blueprint(schedule.bp)
     app.register_blueprint(auth.bp)
     app.register_blueprint(blog.bp)
 

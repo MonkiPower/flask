@@ -11,5 +11,8 @@
     <label for="body">Body</label>
     <textarea name="body" id="body">{{ request.form['body'] }}</textarea>
     <input type="submit" value="Save">
+    <label for="publish_at">Дата и время публикации (необязательно)</label>
+    <input type="datetime-local" name="publish_at" id="publish_at"
+           value="{{ request.form.get('publish_at', '') }}">
   </form>
 {% endblock %}
