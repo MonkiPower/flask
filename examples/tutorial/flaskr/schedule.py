@@ -18,11 +18,17 @@ def parse_datetime(value):
         return None
 
 
-def is_published(publish_at):
-    if not publish_at:
-        return True
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    return publish_at <= now
+def is_published(post):
+    publish_at = post["publish_at"]
+    if publish_at is None:
+        return False  # или True — зависит от вашей логики
+    if isinstance(publish_at, str):
+        # Пытаемся разобрать строку в datetime
+        try:
+            publish_at = datetime.fromisoformat(publish_at)
+        except ValueError:
+            publish_at = datetime.strptime(publish_at, "%Y-%m-%d %H:%M:%S")
+    return publish_at <= datetime.now()
 
 
 @bp.route("/my")
