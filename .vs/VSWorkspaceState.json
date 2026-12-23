@@ -3,8 +3,9 @@
     "",
     "\\examples",
     "\\examples\\celery",
-    "\\examples\\tutorial"
+    "\\examples\\tutorial",
+    "\\examples\\tutorial\\flaskr"
   ],
-  "SelectedNode": "\\examples\\tutorial",
+  "SelectedNode": "\\TASK.md",
   "PreviewInSolutionExplorer": false
 }
