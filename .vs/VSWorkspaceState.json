@@ -2,9 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\examples",
-    "\\examples\\tutorial",
-    "\\examples\\tutorial\\flaskr"
+    "\\examples\\celery",
+    "\\examples\\tutorial"
   ],
-  "SelectedNode": "\\examples\\tutorial\\flaskr\\schedule.py",
+  "SelectedNode": "\\examples\\tutorial",
   "PreviewInSolutionExplorer": false
 }

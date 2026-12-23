@@ -18,17 +18,30 @@ def parse_datetime(value):
         return None
 
 
-def is_published(post):
-    publish_at = post["publish_at"]
+from datetime import datetime, timezone
+
+def is_published(publish_at):
+    """True, если статья опубликована (дата не задана или время наступило).
+
+    Принимает строку 'YYYY-MM-DD HH:MM:SS' (UTC), None или sqlite3.Row
+    с ключом 'publish_at'.
+    """
     if publish_at is None:
-        return False  # или True — зависит от вашей логики
-    if isinstance(publish_at, str):
-        # Пытаемся разобрать строку в datetime
+        return True
+
+    # Если передана запись (sqlite3.Row / dict) — достаём поле
+    if not isinstance(publish_at, str):
         try:
-            publish_at = datetime.fromisoformat(publish_at)
-        except ValueError:
-            publish_at = datetime.strptime(publish_at, "%Y-%m-%d %H:%M:%S")
-    return publish_at <= datetime.now()
+            publish_at = publish_at["publish_at"]
+        except (KeyError, TypeError, IndexError):
+            publish_at = None
+
+    if not publish_at:
+        return True
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    # publish_at хранится в UTC в формате 'YYYY-MM-DD HH:MM:SS'
+    return publish_at <= now
 
 
 @bp.route("/my")
