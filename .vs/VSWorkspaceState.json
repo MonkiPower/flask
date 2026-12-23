@@ -2,8 +2,11 @@
   "ExpandedNodes": [
     "",
     "\\docs",
-    "\\docs\\_static"
+    "\\docs\\_static",
+    "\\examples",
+    "\\examples\\tutorial",
+    "\\examples\\tutorial\\flaskr"
   ],
-  "SelectedNode": "\\docs",
+  "SelectedNode": "\\examples\\tutorial\\flaskr\\blog.py",
   "PreviewInSolutionExplorer": false
 }

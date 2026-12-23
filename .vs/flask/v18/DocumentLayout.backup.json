@@ -79,6 +79,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-12-23T11:42:44.864Z",
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
@@ -92,6 +93,7 @@
               "ViewState": "AgIAABIAAAAAAAAAAAAAAGcAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-12-23T11:19:31.574Z",
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
@@ -105,6 +107,7 @@
               "ViewState": "AgIAABIAAAAAAAAAAAAYwCIAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-12-22T17:04:13.84Z",
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
@@ -117,6 +120,7 @@
               "RelativeToolTip": "examples\\tutorial\\flaskr\\schema.sql",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
               "WhenOpened": "2026-12-22T17:03:15.129Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2 "
             },
             {
@@ -130,6 +134,7 @@
               "ViewState": "AgIAADAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-12-22T17:02:00.263Z",
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             }
           ]

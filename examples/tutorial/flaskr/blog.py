@@ -47,15 +47,20 @@ def index():
 
 @bp.route("/create", methods=("GET", "POST"))
 @login_required
+@bp.route("/create", methods=("GET", "POST"))
+@login_required
 def create():
     if request.method == "POST":
         title = request.form.get("title", "").strip()
         body = request.form.get("body", "").strip()
-        publish_at = parse_datetime(request.form.get("publish_at", ""))
+        raw_publish_at = request.form.get("publish_at", "").strip()
+        publish_at = parse_datetime(raw_publish_at)
         error = None
 
         if not title:
             error = "Title is required."
+        elif raw_publish_at and publish_at is None:
+            error = "Некорректная дата и время."
 
         if error is not None:
             flash(error)
@@ -79,11 +84,14 @@ def update(id):
     if request.method == "POST":
         title = request.form.get("title", "").strip()
         body = request.form.get("body", "").strip()
-        publish_at = parse_datetime(request.form.get("publish_at", ""))
+        raw_publish_at = request.form.get("publish_at", "").strip()
+        publish_at = parse_datetime(raw_publish_at)
         error = None
 
         if not title:
             error = "Title is required."
+        elif raw_publish_at and publish_at is None:
+            error = "Некорректная дата и время."
 
         if error is not None:
             flash(error)
